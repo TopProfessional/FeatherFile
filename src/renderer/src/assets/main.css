@@ -1,0 +1,256 @@
+body {
+  box-sizing: border-box !important;
+}
+
+.btn-def-style {
+  box-shadow: 
+      rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, 
+      rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+  border-radius: 10px;
+  background-color: white;
+  border: none;
+}
+
+.app-background {
+  background-color: rgba(245, 241, 246, 0.54) !important;
+  height: 650px;
+  margin: 0 15px 15px 15px;
+  padding: 35px 15px 15px 15px;
+  box-shadow:
+      rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+      rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+  border-radius: 10px;
+}
+
+.wrap {
+  margin-left: 60px;
+}
+
+.vendor-label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.vendor-select {
+  width: 180px;
+  margin-left: 15px;
+  font-size: 14px !important;
+  font-weight: bold !important;
+}
+
+.vendor-select:focus,
+.dpi-select:focus {
+  outline: none !important; 
+  box-shadow: 
+      rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, 
+      rgba(0, 0, 0, 0.3) 0px 3px 7px -3px !important;
+  background-color: white !important;
+  border: none;
+}
+
+.dpi-select{
+  margin-left: 30px;
+  font-size: 13px !important;
+  padding: 3px !important;
+  position: relative;
+  top: -2px;
+  border-radius: 8px !important;
+}
+
+.row {
+  margin-top: 20px;
+}
+
+.select-files-btn {
+  margin-bottom: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 5px 10px;
+  width: 120px;
+  height: 40px;
+}
+
+.select-files-drag {
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  height: 250px;
+  font-weight: 500;
+  color: rgba(128, 128, 128, 0.658);
+  margin-top: 35px;
+  width: 100%;
+  text-align: center;
+}
+
+.select-files-drag p{
+  word-break: break-all;
+  max-width: 220px;
+  margin-left: 60px;
+}
+
+.plus {
+  background-image: url('./plus.png');
+  width: 40px;
+  height: 40px;
+  margin-top: 70px;
+  display: inline-block;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.75;
+}
+
+.select-dir {
+  font-weight: 500 !important;
+  padding: 10px 20px !important;
+}
+
+.file-list-area-main {
+  height: 170px;
+  width: 325px;
+  overflow-y: scroll;
+}
+
+.file-list-area-resize {
+  height: 250px;
+  width: 325px;
+  overflow-y: scroll;
+}
+
+.single-file-displayed {
+  padding-bottom: 5px;
+  padding-top: 5px;
+  padding-left: 15px;
+}
+
+.dispalyed-file-color-1 {
+  background-color: rgb(255, 255, 255);
+}
+
+.dispalyed-file-color-2 {
+  background-color: rgba(245, 241, 246, 0.54);
+}
+
+.total-files-selected{
+  margin-top: 10px;
+  color: rgba(101, 85, 143, 0.75);
+}
+
+.selected-files-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.col-right {
+  margin-left: 40px;
+}
+
+.color-code-field {
+  height: 40px;
+  width: 325px;
+  margin-top: 8px;
+  border-radius: 7px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+}
+
+.dimension-field {
+  height: 25px;
+  width: 160px;
+  margin-top: 15px;
+  border-radius: 7px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  font-size: 13px;
+}
+
+.dimension-fields {
+  display: inline-block;
+}
+
+.dimension-field-left {
+  margin-right: 30px;
+}
+
+.dimension-labels {
+  margin-left: 5px;
+  margin-top: 35px;
+  font-weight: 500;
+  color: rgba(128, 128, 128, 0.658);
+  font-size: 14px;
+}
+
+.selected-files-label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.dwn-path-label {
+  margin-top: 50px;
+  margin-left: 60px;
+  color: rgba(101, 85, 143, 0.75);
+  font-weight: 500;
+}
+
+.btn-save {
+  border-radius: 10px !important;
+  border: none !important;
+  background-color: #65558F !important;
+  color: white !important;
+  float: right;
+  margin-right: 70px;
+  margin-top: 60px;
+  height: 40px;
+  width: 170px;
+  font-weight: 500 !important;
+}
+
+.error-message{
+  right: 150px;
+  bottom: 120px;
+  position: absolute;
+  color: red;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.app-container {
+  margin-top: 10px;
+}
+
+.top-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-bottom: -1px;
+  z-index: 1;
+  margin-left: 30px;
+}
+
+.top-bar-button {
+  padding: 8px 16px;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: 5px 5px 0 0;
+  border: none;
+}
+
+.top-bar-button-selected {
+  background-color: rgba(245, 241, 246, 0.54) !important;
+  box-shadow: 0 0 5px #a8a8a8;
+  position: relative;
+}
+
+.top-bar-button-selected::after {
+  position: absolute;
+  content: ' ';
+  height: 15px;
+  bottom: -8px;
+  left: -1px;
+  right: -1px;
+  top: 39px;
+  background-color: #faf7fa;
+  pointer-events: none;
+}
