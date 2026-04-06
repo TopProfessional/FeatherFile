@@ -10,6 +10,49 @@ function AppInterface() {
     const [brand, setBrand] = useState('DSW');
     const [dimensions, setDimensions] = useState({ width: null, height: null, dpi: null });
     const [screen, setScreen] = useState('Rename');
+    const [loading, setLoading] = useState(false);
+
+    const MacysDimensions = {
+        width: 1768,
+        height: 2160,
+        dpi: 300
+    };
+
+    const NordstormDimensions = {
+        width: 2566,
+        height: 3935,
+        dpi: 300
+    };
+
+    const FingerhutDimensions = {
+        width: 1500,
+        height: 1500,
+        dpi: 300
+    };
+
+    const MaijerDimensions = {
+        width: 2400,
+        height: 2400,
+        dpi: 300
+    };
+
+    const FamousFotwareDimensions = {
+        width: 2400,
+        height: 2400,
+        dpi: 300
+    };
+
+    const AafesDimensions = {
+        width: 2000,
+        height: 2000,
+        dpi: 300
+    };
+
+    const WalmartDimensions = {
+        width: 1500,
+        height: 2000,
+        dpi: 300
+    };
 
     const handleWidthChange = (e) => {
         setDimensions({ ...dimensions, width: e.target.value });
@@ -21,6 +64,44 @@ function AppInterface() {
 
     const handleDpiChange = (e) => {
         setDimensions({ ...dimensions, dpi: e.target.value });
+    };
+
+    const handleSetBrand = (e) => {
+        setBrand(e.target.value);
+        console.log(e.target.value);
+
+        switch (e.target.value) {
+            case "Macy's":
+                setDimensions({ ...dimensions, width: MacysDimensions.width, height: MacysDimensions.height, dpi: MacysDimensions.dpi })
+                break;
+            case "Nordstorm":
+                setDimensions({ ...dimensions, width: NordstormDimensions.width, height: NordstormDimensions.height, dpi: NordstormDimensions.dpi })
+                break;
+            case "Fingerhut":
+                setDimensions({ ...dimensions, width: FingerhutDimensions.width, height: FingerhutDimensions.height, dpi: FingerhutDimensions.dpi })
+                break;
+            case "Maijer":
+                setDimensions({ ...dimensions, width: MaijerDimensions.width, height: MaijerDimensions.height, dpi: MaijerDimensions.dpi })
+                break;
+            case "FamousFotware":
+                setDimensions({ ...dimensions, width: FamousFotwareDimensions.width, height: FamousFotwareDimensions.height, dpi: FamousFotwareDimensions.dpi })
+                break;
+            case "Aafes":
+                setDimensions({ ...dimensions, width: AafesDimensions.width, height: AafesDimensions.height, dpi: AafesDimensions.dpi })
+                break;
+            case "Walmart":
+                setDimensions({ ...dimensions, width: WalmartDimensions.width, height: WalmartDimensions.height, dpi: WalmartDimensions.dpi })
+                break;
+            case "Custom":
+                setDimensions({ ...dimensions, width: '', height: '', dpi: NordstormDimensions.dpi })
+                break;
+            case "JcPenny":
+                setDimensions({ ...dimensions, width: '', height: '', dpi: NordstormDimensions.dpi })
+                break;
+            case "DSW":
+                setDimensions({ ...dimensions, width: '', height: '', dpi: NordstormDimensions.dpi })
+                break;
+        }
     };
 
     useEffect(() => {
@@ -39,23 +120,46 @@ function AppInterface() {
             setMessage("Please select at least one file.");
             return;
         }
-        if (!colorCode || !downloadPath) {
+
+        if (!downloadPath) {
             setMessage("Please fill in all fields.");
             return;
         }
 
         if (
-            ((parseInt(dimensions.width, 10) < 200) && (parseInt(dimensions.width, 10) >= 0)) || 
-            ((parseInt(dimensions.height, 10) < 200) && (parseInt(dimensions.height, 10) >= 0))) 
-        {
+            ((parseInt(dimensions.width, 10) < 200) && (parseInt(dimensions.width, 10) >= 0)) ||
+            ((parseInt(dimensions.height, 10) < 200) && (parseInt(dimensions.height, 10) >= 0))) {
             setMessage("Please fill the dimension fields above 200px or empty.");
             return;
         }
+
+        setLoading(true);
 
         filePaths.forEach(filePath => {
             const fileName = path.basename(filePath);
             const ext = path.extname(filePath);
             const nameWithoutExt = fileName.substring(0, fileName.length - ext.length);
+
+            const nameWithColorCode = nameWithoutExt.substring(0, nameWithoutExt.length - 2);
+            let i = nameWithColorCode.length;
+            let reversedColorCodeFromName = "";
+
+            while (nameWithColorCode[i] != '_') {
+                if (/\d/.test(nameWithColorCode[i]) == true) {
+                    reversedColorCodeFromName = reversedColorCodeFromName + nameWithColorCode[i];
+                }
+                i--;
+            }
+
+            let colorCodeFromName = reversedColorCodeFromName.split('').reverse().join('');
+
+            if (colorCodeFromName == "") {
+                if (!colorCode) {
+                    setMessage("Please fill in all fields.");
+                    setLoading(false);
+                    return;
+                }
+            }
 
             let newFileName;
 
@@ -71,6 +175,7 @@ function AppInterface() {
                     case "5": angleType = "BOTTOM"; break;
                     default:
                         setMessage(`Last character "${lastChar}" is invalid. Must be 1-5 for file: ${fileName}`);
+                        setLoading(false);
                         return;
                 }
 
@@ -79,23 +184,29 @@ function AppInterface() {
 
                 if (parts.length < 2) {
                     setMessage(`Filename format is incorrect for ${fileName}. Expected at least one underscore.`);
+                    setLoading(false);
                     return;
                 }
 
-                newFileName = `${parts[1]}_${colorCode}_${angleType}${ext}`;
+                if (colorCode != '') {
+                    newFileName = `${parts[1]}_${colorCode}_${angleType}${ext}`;
+                } else if (colorCodeFromName != '') {
+                    newFileName = `${parts[1]}_${colorCodeFromName}_${angleType}${ext}`;
+                }
             } else if (brand === "Macy's") {
 
                 const lastChar = nameWithoutExt.slice(-1);
 
                 let angleType = "";
                 switch (lastChar) {
-                    case "1": angleType = "OP"; break;
+                    case "1": angleType = "PO"; break;
                     case "2": angleType = "1"; break;
                     case "3": angleType = "2"; break;
                     case "4": angleType = "3"; break;
                     case "5": angleType = "4"; break;
                     default:
                         setMessage(`Last character "${lastChar}" is invalid. Must be 1-5 for file: ${fileName}`);
+                        setLoading(false);
                         return;
                 }
 
@@ -104,6 +215,7 @@ function AppInterface() {
 
                 if (parts.length < 2) {
                     setMessage(`Filename format is incorrect for ${fileName}. Expected at least one underscore.`);
+                    setLoading(false);
                     return;
                 }
 
@@ -114,6 +226,7 @@ function AppInterface() {
 
                 if (lastUnderscoreIndex === -1) {
                     setMessage(`Filename format is incorrect for ${fileName}. Expected at least one underscore.`);
+                    setLoading(false);
                     return;
                 }
 
@@ -134,7 +247,6 @@ function AppInterface() {
                     case "3": { alphabetNumber = 'C'; angleType = "BV"; } break;
                     case "4": { alphabetNumber = 'D'; angleType = "TV"; } break;
                     default:
-                        setMessage(`Last character "${lastChar}" is invalid. Must be 1-4 for file: ${fileName}`);
                         return;
                 }
 
@@ -143,13 +255,41 @@ function AppInterface() {
 
                 if (parts.length < 2) {
                     setMessage(`Filename format is incorrect for ${fileName}. Expected at least one underscore.`);
+                    setLoading(false);
                     return;
                 }
 
                 newFileName = `${colorCode}${alphabetNumber}_M_VA_${angleType}_${parts[2]}${ext}`;
+            } else if (brand === "Walmart") {
+
+                const lastChar = nameWithoutExt.slice(-1);
+
+                let angleType = "";
+                switch (lastChar) {
+                    case "1": angleType = ""; break;
+                    case "2": angleType = "AV1"; break;
+                    case "3": angleType = "AV2"; break;
+                    case "4": angleType = "AV3"; break;
+                    case "5": angleType = "AV4"; break;
+                    default:
+                        setMessage(`Last character "${lastChar}" is invalid. Must be 1-5 for file: ${fileName}`);
+                        setLoading(false);
+                        return;
+                }
+
+                const nameBeforeLastChar = nameWithoutExt.slice(0, -1);
+                const parts = nameBeforeLastChar.split('_');
+
+                if (parts.length < 2) {
+                    setMessage(`Filename format is incorrect for ${fileName}. Expected at least one underscore.`);
+                    setLoading(false);
+                    return;
+                }
+                newFileName = `${colorCode}${angleType}${ext}`;
             }
             else {
                 setMessage("Invalid brand selected.");
+                setLoading(false);
                 return;
             }
 
@@ -161,6 +301,9 @@ function AppInterface() {
             );
 
             window.electronAPI.onRenameReply((event, result) => {
+
+                setLoading(false);
+
                 if (result.success) {
                     setMessage("Files renamed and saved successfully!");
                     setFilePaths([]);
@@ -187,7 +330,9 @@ function AppInterface() {
             setMessage("Please fill the dimension fields above 200px.");
             return;
         }
-        
+
+        setLoading(true);
+
         filePaths.forEach(filePath => {
             const fileName = path.basename(filePath);
 
@@ -198,6 +343,9 @@ function AppInterface() {
             );
 
             window.electronAPI.onResizeReply((event, result) => {
+
+                setLoading(false);
+
                 if (result.success) {
                     setMessage("Files resized and saved successfully!");
                     setFilePaths([]);
@@ -209,20 +357,39 @@ function AppInterface() {
     };
 
     useEffect(() => {
-        setMessage('');
+        setTimeout(() => {
+            setMessage('');
+        }, 2000);
     }, [filePaths, colorCode, downloadPath]);
 
     return (
         <>
+            {loading == true ?
+                <div className="loader-backgroud">
+                    <div className="loader"></div>
+                </div> :
+                <></>
+            }
+
             <div className="app-container">
                 <div className="top-bar">
-                    <button 
-                        className={screen == 'Rename' ? 'top-bar-button top-bar-button-selected' : screen == 'Resize' ? 'top-bar-button' : 'top-bar-button'} 
-                        onClick={() => {setScreen('Rename'), setFilePaths([])}}>Rename
+                    <button
+                        className={screen == 'Rename' ? 'top-bar-button top-bar-button-selected' : screen == 'Resize' ? 'top-bar-button' : 'top-bar-button'}
+                        onClick={() => {
+                            setScreen('Rename'),
+                                setFilePaths([]),
+                                setBrand('DSW'),
+                                setDimensions({ ...dimensions, width: '', height: '', dpi: NordstormDimensions.dpi })
+                        }}>Rename
                     </button>
-                    <button 
-                        className={screen == 'Resize' ? 'top-bar-button top-bar-button-selected' : screen == 'Rename' ? 'top-bar-button' : 'top-bar-button'} 
-                        onClick={() => {setScreen('Resize'), setFilePaths([])}}>Resize
+                    <button
+                        className={screen == 'Resize' ? 'top-bar-button top-bar-button-selected' : screen == 'Rename' ? 'top-bar-button' : 'top-bar-button'}
+                        onClick={() => {
+                            setScreen('Resize'),
+                                setFilePaths([]),
+                                setBrand('Custom'),
+                                setDimensions({ ...dimensions, width: '', height: '', dpi: NordstormDimensions.dpi })
+                        }}>Resize
                     </button>
                 </div>
                 <div className="app-background">
@@ -230,13 +397,14 @@ function AppInterface() {
                         {screen == 'Rename' ? (
                             <>
                                 <label className='vendor-label'>Choose vendor</label>
-                                <select className='btn-def-style btn vendor-select' value={brand} onChange={(e) => setBrand(e.target.value)}>
-                                    <option className='dropdown-item' value="DSW">DSW</option>
+                                <select className='btn-def-style btn vendor-select' value={brand} onChange={handleSetBrand}>
+                                    <option selected className='dropdown-item' value="DSW">DSW</option>
                                     <option value="Macy's">Macy's</option>
                                     <option value="Nordstorm">Nordstorm</option>
                                     <option value="JcPenny">JcPenny</option>
+                                    <option value="Walmart">Walmart</option>
                                 </select>
-                                <div className='row'>
+                                <div className='row files-area'>
                                     <div className='col'>
                                         <CombinedFileSelector
                                             setFilePaths={setFilePaths}
@@ -249,7 +417,7 @@ function AppInterface() {
                                             filePaths={filePaths}
                                             screen={screen}
                                         />
-                                        {brand === 'DSW' ? (
+                                        {brand === "DSW" ? (
                                             <input
                                                 className='btn-def-style color-code-field'
                                                 type="text"
@@ -281,10 +449,23 @@ function AppInterface() {
                                                 value={colorCode}
                                                 onChange={(e) => setColorCode(e.target.value)}
                                             />
+                                        ) : brand === "Walmart" ? (
+                                            <input
+                                                className='btn-def-style color-code-field'
+                                                type="text"
+                                                placeholder="Add UPC (Walmart)"
+                                                value={colorCode}
+                                                onChange={(e) => setColorCode(e.target.value)}
+                                            />
                                         ) :
-                                            (
-                                                <label>Invalid data selection</label>
-                                            )}
+                                            brand === "Custom" ?
+                                                (
+                                                    <></>
+                                                )
+                                                : (
+                                                    <label>Invalid data selection</label>
+                                                )
+                                        }
                                     </div>
                                 </div>
 
@@ -302,7 +483,7 @@ function AppInterface() {
                                         type="number"
                                         id="width"
                                         min="200"
-                                        value={dimensions.width || ''} 
+                                        value={dimensions.width || ''}
                                         onChange={handleWidthChange}
                                     />
                                 </div>
@@ -327,7 +508,16 @@ function AppInterface() {
                             </>
                         ) : screen == 'Resize' ? (
                             <>
-                                <div className='row'>
+                                <label className='vendor-label'>Choose vendor/resize</label>
+                                <select className='btn-def-style btn vendor-select' value={brand} onChange={handleSetBrand}>
+                                    <option className='dropdown-item' value="Custom">Custom</option>
+                                    <option value="Fingerhut">FINGERHUT</option>
+                                    <option value="Maijer">Maijer</option>
+                                    <option value="FamousFotware">Famous Fotware</option>
+                                    <option value="Aafes">AAFES</option>
+
+                                </select>
+                                <div className='row files-area'>
                                     <div className='col'>
                                         <CombinedFileSelector
                                             setFilePaths={setFilePaths}

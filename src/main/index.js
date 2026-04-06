@@ -149,6 +149,7 @@ ipcMain.on('rename-and-save', async (event, filePath, newFileName, downloadPath,
       if (dimensions.width !== null && dimensions.height !== null && dimensions.width !== '' && dimensions.height !== '') {
         const result = await processImageWithExif(filePath, dimensions.width, dimensions.height, dimensions.dpi);
         if (result.success) {
+          await fsp.unlink(newFilePath).catch(() => {});
           await fsp.writeFile(newFilePath, result.buffer); 
           event.reply('rename-and-save-reply', { success: true });
         } else {
@@ -168,6 +169,7 @@ ipcMain.on('resize-and-save', async (event, filePath, downloadPath, dimensions) 
     const newFilePath = path.join(downloadPath, path.basename(filePath));
     const result = await processImageWithExif(filePath, dimensions.width, dimensions.height, dimensions.dpi);
     if (result.success) {
+        await fsp.unlink(newFilePath).catch(() => {});
         await fsp.writeFile(newFilePath, result.buffer); 
         event.reply('resize-and-save-reply', { success: true });
     } else {
