@@ -3,9 +3,9 @@ body {
 }
 
 .btn-def-style {
-  box-shadow: 
-      rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, 
-      rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+    rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
   border-radius: 10px;
   background-color: white;
   border: none;
@@ -17,8 +17,8 @@ body {
   margin: 0 15px 15px 15px;
   padding: 35px 15px 15px 15px;
   box-shadow:
-      rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
-      rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+    rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
   border-radius: 10px;
 }
 
@@ -40,15 +40,15 @@ body {
 
 .vendor-select:focus,
 .dpi-select:focus {
-  outline: none !important; 
-  box-shadow: 
-      rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, 
-      rgba(0, 0, 0, 0.3) 0px 3px 7px -3px !important;
+  outline: none !important;
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+    rgba(0, 0, 0, 0.3) 0px 3px 7px -3px !important;
   background-color: white !important;
   border: none;
 }
 
-.dpi-select{
+.dpi-select {
   margin-left: 30px;
   font-size: 13px !important;
   padding: 3px !important;
@@ -82,7 +82,7 @@ body {
   text-align: center;
 }
 
-.select-files-drag p{
+.select-files-drag p {
   word-break: break-all;
   max-width: 220px;
   margin-left: 60px;
@@ -130,7 +130,7 @@ body {
   background-color: rgba(245, 241, 246, 0.54);
 }
 
-.total-files-selected{
+.total-files-selected {
   margin-top: 10px;
   color: rgba(101, 85, 143, 0.75);
 }
@@ -187,11 +187,19 @@ body {
   margin-bottom: 10px;
 }
 
+.files-area {
+  margin-bottom: 20px;
+  min-height: 317px;
+}
+
 .dwn-path-label {
-  margin-top: 50px;
   margin-left: 60px;
   color: rgba(101, 85, 143, 0.75);
   font-weight: 500;
+  max-width: 505px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .btn-save {
@@ -207,9 +215,9 @@ body {
   font-weight: 500 !important;
 }
 
-.error-message{
+.error-message {
   right: 150px;
-  bottom: 120px;
+  bottom: 150px;
   position: absolute;
   color: red;
   font-weight: 500;
@@ -253,4 +261,30 @@ body {
   top: 39px;
   background-color: #faf7fa;
   pointer-events: none;
+}
+
+.loader {
+  width: 50px;
+  padding: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #65558F;
+  --_m: 
+    conic-gradient(#0000 10%,#000),
+    linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+          mask: var(--_m);
+  -webkit-mask-composite: source-out;
+          mask-composite: subtract;
+  animation: l3 1s infinite linear;
+}
+@keyframes l3 {to{transform: rotate(1turn)}}
+
+.loader-backgroud{
+  position: absolute;
+  min-width: 954px;
+  min-height: 706px;
+  background-color: #00000028;
+  z-index: 1;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
 }
