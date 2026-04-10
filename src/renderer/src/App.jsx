@@ -266,11 +266,11 @@ function AppInterface() {
 
                 let angleType = "";
                 switch (lastChar) {
-                    case "1": angleType = ""; break;
-                    case "2": angleType = "AV1"; break;
-                    case "3": angleType = "AV2"; break;
-                    case "4": angleType = "AV3"; break;
-                    case "5": angleType = "AV4"; break;
+                    case "1": angleType = "_SW"; break;
+                    case "2": angleType = "_SWAV1"; break;
+                    case "3": angleType = "_SWAV2"; break;
+                    case "4": angleType = "_SWAV3"; break;
+                    case "5": angleType = "_SWAV4"; break;
                     default:
                         setMessage(`Last character "${lastChar}" is invalid. Must be 1-5 for file: ${fileName}`);
                         setLoading(false);
