@@ -94,6 +94,66 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
+async function isBottomCenterWhite(filePath, threshold = 240, whiteRatioThreshold = 0.9) {
+  // 1. Get image metadata to find dimensions
+  const metadata = await sharp(filePath).metadata();
+  const width = metadata.width;
+  const height = metadata.height;
+
+  // Define the target region: 30x30 at the bottom-center
+  const regionWidth = 30;
+  const regionHeight = 30;
+
+  // Calculate the X coordinate for the center
+  let left = Math.floor((width - regionWidth) / 2);
+  // Ensure left is not negative (if image is smaller than 30px wide)
+  if (left < 0) left = 0;
+
+  // Calculate Y coordinate for the bottom
+  let top = height - regionHeight;
+  // Ensure top is not negative (if image is shorter than 30px high)
+  if (top < 0) top = 0;
+
+  // Adjust region width/height if the image itself is smaller than 30x30
+  const extractWidth = Math.min(regionWidth, width);
+  const extractHeight = Math.min(regionHeight, height);
+
+  // 2. Extract the region, convert to raw pixel data (RGBA/RGB), and get raw buffer
+  const { data, info } = await sharp(filePath)
+    .extract({
+      left: left,
+      top: top,
+      width: extractWidth,
+      height: extractHeight
+    })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const channels = info.channels; // 3 for RGB, 4 for RGBA
+  let whitePixelCount = 0;
+  const totalPixels = info.width * info.height;
+
+  // 3. Iterate through pixels to check if they are white
+  for (let i = 0; i < data.length; i += channels) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const a = channels === 4 ? data[i + 3] : 255;
+
+    // Skip fully transparent pixels if handling PNGs with alpha
+    if (a === 0) continue;
+
+    // Check if RGB values are above the white threshold
+    if (r >= threshold && g >= threshold && b >= threshold) {
+      whitePixelCount++;
+    }
+  }
+
+  // 4. Calculate ratio and return result
+  const whiteRatio = whitePixelCount / totalPixels;
+  return whiteRatio >= whiteRatioThreshold;
+}
+
 async function processImageWithExif(filePath, width, height, dpi) {
   try {
       const data = await fsp.readFile(filePath);
@@ -132,6 +192,7 @@ async function processImageWithExif(filePath, width, height, dpi) {
         .resize(adjustedWidth, adjustedHeight, {
             fit: 'contain',
             background: { r: 255, g: 255, b: 255 },
+            position: await isBottomCenterWhite(filePath) ? 'center' : 'bottom',
         })
         .withMetadata({ density: density })
         .toBuffer();
@@ -178,4 +239,5 @@ ipcMain.on('resize-and-save', async (event, filePath, downloadPath, dimensions) 
   } catch (error) {
     event.reply('resize-and-save-reply', { success: false, error: error.message });
   }
+
 });
